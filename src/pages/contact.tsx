@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import type { GetUserProfileImagesResponse } from "../lib/api/public";
 import GithubIcon from "../lib/components/icons/github";
+import HeartArrowIcon from "../lib/components/icons/heart-arrow";
 import LinkedInIcon from "../lib/components/icons/linked-in";
 import MailIcon from "../lib/components/icons/mail";
 import SpotifyIcon from "../lib/components/icons/spotify";
@@ -30,30 +31,43 @@ export default function Contact({ profileImages }: Props) {
 
   return (
     <CenteredPage>
-      <div className="grid grid-cols-[auto_auto_auto_auto] grid-rows-[auto_auto] place-items-center gap-y-8 gap-x-4">
+      <div className="grid place-items-center gap-y-8">
         {profileImages.length > 0 && (
           <Image
-            className="col-span-full h-40 w-40 md:h-60 md:w-60 rounded-full border-2 border-black dark:border-white"
+            className="size-40 md:size-60 rounded-full border-2 border-black dark:border-white"
             classNameImage="object-cover"
             url={profileImage}
           />
         )}
-        <a
-          href="mailto:info@jannegoebel.de"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <MailIcon className="w-14 h-14 md:w-20 md:h-20 fill-black dark:fill-white hover:fill-orange-500 dark:hover:fill-orange-500" />
-        </a>
-        <a href={linkedInHref} target="_blank" rel="me">
-          <LinkedInIcon className="w-14 h-14 md:w-20 md:h-20 fill-black dark:fill-white hover:fill-orange-500 dark:hover:fill-orange-500" />
-        </a>
-        <a href={gitHubHref} target="_blank" rel="me">
-          <GithubIcon className="w-14 h-14 md:w-20 md:h-20 fill-black dark:fill-white hover:fill-orange-500 dark:hover:fill-orange-500" />
-        </a>
-        <a href={spotifyHref} target="_blank" rel="me">
-          <SpotifyIcon className="w-14 h-14 md:w-20 md:h-20 fill-black dark:fill-white hover:fill-orange-500 dark:hover:fill-orange-500" />
-        </a>
+        <div className="relative grid grid-cols-[auto_auto_auto_auto] gap-x-4">
+          <a
+            href="mailto:info@jannegoebel.de"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <MailIcon className="size-14 md:size-20 fill-black dark:fill-white hover:fill-orange-500 dark:hover:fill-orange-500" />
+          </a>
+          <a href={linkedInHref} target="_blank" rel="me">
+            <LinkedInIcon className="size-14 md:size-20 fill-black dark:fill-white hover:fill-orange-500 dark:hover:fill-orange-500" />
+          </a>
+          <a href={gitHubHref} target="_blank" rel="me">
+            <GithubIcon className="size-14 md:size-20 fill-black dark:fill-white hover:fill-orange-500 dark:hover:fill-orange-500" />
+          </a>
+          <a href={spotifyHref} target="_blank" rel="me">
+            <SpotifyIcon className="size-14 md:size-20 fill-black dark:fill-white hover:fill-orange-500 dark:hover:fill-orange-500" />
+          </a>
+
+          {/** Hidden link to a FUTURE "https://date.jannegoebel.de" dating to be developed */}
+          <a
+            href="https://dashboard.jannegoebel.de"
+            target="_blank"
+            aria-hidden="true"
+            tabIndex={-1}
+            className="absolute inset-y-0 left-full ml-4 w-14 md:w-20"
+          >
+            <HeartArrowIcon className="size-14 md:size-20 fill-white dark:fill-black hover:fill-orange-500 dark:hover:fill-orange-500" />
+          </a>
+        </div>
       </div>
     </CenteredPage>
   );

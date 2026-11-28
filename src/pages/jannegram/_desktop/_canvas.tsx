@@ -4,17 +4,12 @@ import { useLayoutEffect, useState } from "react";
 import * as THREE from "three";
 import type { Landmark, Landmarks } from "../jannegram";
 import EarthGroup from "./_earth-group";
-import { getCameraDistance, getCenterCameraPosition } from "./_utils";
-
-const FOV = 50;
-
-/** How far the globe rises up the canvas, as a fraction of the canvas height. */
-const DOME_HEIGHT_DEFAULT = 0.5;
-const DOME_HEIGHT_MAX = 1;
-
-// A taller dome needs a closer camera, so the default framing is the far end of the range.
-const MAX_DISTANCE = getCameraDistance(DOME_HEIGHT_DEFAULT, FOV);
-const MIN_DISTANCE = getCameraDistance(DOME_HEIGHT_MAX, FOV);
+import {
+  FOV,
+  getCenterCameraPosition,
+  MAX_DISTANCE,
+  MIN_DISTANCE,
+} from "./_utils";
 
 type Props = {
   landmarks: Landmarks;

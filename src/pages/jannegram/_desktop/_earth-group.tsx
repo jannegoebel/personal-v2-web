@@ -1,8 +1,8 @@
-import { useRef, useState } from "react";
-import * as THREE from "three";
+import { useState } from "react";
 import type { Landmark, Landmarks } from "../jannegram";
 import Earth from "./_earth";
 import Marker from "./_marker";
+import { useMarkerPicking } from "./_use-marker-picking";
 
 type Props = {
   landmarks: Landmarks;
@@ -17,25 +17,22 @@ export default function EarthGroup({
   onMarkerHover,
   onMarkerClick,
 }: Props) {
-  const earthGroupRef = useRef<THREE.Group>(null);
-
   const [selected, setSelected] = useState<string>();
-
-  function handleHoverStart(landmark: Landmark) {
-    onMarkerHover(landmark.id);
-  }
-
-  function handleHoverEnd() {
-    onMarkerHover(null);
-  }
 
   function handleMarkerClick(landmark: Landmark) {
     setSelected(landmark.id);
     onMarkerClick(landmark);
   }
 
+  useMarkerPicking({
+    landmarks,
+    hover: markerHover,
+    onHover: onMarkerHover,
+    onSelect: handleMarkerClick,
+  });
+
   return (
-    <group ref={earthGroupRef}>
+    <group>
       <Earth />
       {landmarks.map((landmark) => (
         <Marker
@@ -44,9 +41,6 @@ export default function EarthGroup({
           hover={markerHover === landmark.id}
           lat={landmark.location.latitude}
           lon={landmark.location.longitude}
-          onHoverStart={() => handleHoverStart(landmark)}
-          onHoverEnd={handleHoverEnd}
-          onClick={() => handleMarkerClick(landmark)}
         />
       ))}
     </group>

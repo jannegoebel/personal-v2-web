@@ -39,6 +39,11 @@ i18n
   .init({
     fallbackLng: "de",
     supportedLngs: supportedLanguages,
+    detection: {
+      // "de-DE" has to match "de" exactly. Otherwise the static lang="en" in
+      // index.html wins for browsers that only report "de-DE".
+      convertDetectedLanguage: (language) => language.split("-")[0],
+    },
     debug: true,
     resources: {
       en: {
